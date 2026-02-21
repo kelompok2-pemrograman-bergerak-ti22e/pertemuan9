@@ -1,0 +1,88 @@
+  <!-- Judul, identitas, icon -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="cart" style="margin-right: 8px;"></ion-icon>
+      Inventaris Toko
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Card Form Input -->
+  <ion-card>
+    <ion-card-content>
+      <h2 style="margin-bottom: 15px;">➕ Tambah Barang Baru</h2>
+      
+      <!-- Input nama Barang. Input → masuk ke variabel namaBarangBaru di home.page.ts -->
+      <ion-item lines="none" class="ion-margin-bottom">
+        <ion-input
+          [(ngModel)]="namaBarangBaru"
+          label="Nama Barang"
+          labelPlacement="stacked"
+          placeholder="Contoh: Aqua Gelas 1 Dus"
+          fill="solid">
+        </ion-input>
+      </ion-item>
+
+       <!-- Input harga, hanya angka -->
+      <ion-item lines="none" class="ion-margin-bottom">
+        <ion-input
+          [(ngModel)]="hargaBarangBaru"
+          type="number"
+          label="Harga (Rp)"
+          labelPlacement="stacked"
+          placeholder="Contoh: 35000"
+          fill="solid">
+        </ion-input>
+      </ion-item>
+
+      <!-- Klik tombol → jalankan fungsi kirimDataBarang() → panggil service → POST ke backend --> 
+      <ion-button 
+        expand="block" 
+        (click)="kirimDataBarang()"
+        [disabled]="isLoading"> <!-- Animasi data dikirim -->
+        <ion-spinner *ngIf="isLoading" name="dots"></ion-spinner>
+        <span *ngIf="!isLoading">💾 Simpan Barang</span>
+        <span *ngIf="isLoading"> Mengirim...</span>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Menampilkan loading saat pertama ambil data dari server, user tahu aplikasi sedang memuat -->
+  <div *ngIf="isLoading && daftarBarang.length === 0" class="loading-container ion-text-center">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat data...</p>
+  </div>
+
+  <!-- menampilkan pesan jika backend mati, CORS salah, server tidak jalan -->
+  <ion-card *ngIf="errorMessage" color="danger">
+    <ion-card-content>
+      <ion-icon name="alert-circle"></ion-icon>
+      {{ errorMessage }}
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Daftar Barang -->
+  <ion-card>
+    <ion-card-content>
+      <h2 style="margin-bottom: 15px;">📋 Daftar Barang</h2>
+      
+      <ion-list>
+        <ion-item *ngFor="let barang of daftarBarang"> <!-- daftarBarang Menampilkan setiap barang -->
+          <ion-label>
+            <h2>{{ barang.nama_barang }}</h2>
+            <p>Rp {{ barang.harga | number:'1.0-0' }}</p>
+          </ion-label>
+          <ion-badge color="secondary" slot="end">ID: {{ barang.id }}</ion-badge>
+        </ion-item>
+
+        <ion-item *ngIf="daftarBarang.length === 0 && !isLoading">
+          <ion-label class="ion-text-center ion-padding">
+            <p>Belum ada data barang</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

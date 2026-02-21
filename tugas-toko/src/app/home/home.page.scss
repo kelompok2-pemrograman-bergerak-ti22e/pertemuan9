@@ -1,0 +1,451 @@
+// Variabel warna
+:host {
+  --primary-gradient: linear-gradient(135deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --hover-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --glass-effect: rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(10px);
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 30px;
+  margin: 20px 0;
+  
+  ion-spinner {
+    width: 50px;
+    height: 50px;
+    color: var(--ion-color-primary);
+    margin-bottom: 15px;
+  }
+  
+  p {
+    margin: 10px 0 0;
+    color: var(--ion-color-medium);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+// Style untuk ion-card
+ion-card {
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 24px;
+  background: var(--glass-effect);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+  }
+  
+  // Card untuk form input
+  &:first-of-type {
+    background: white;
+    border: none;
+    
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 25px !important;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      &::before {
+        content: '✨';
+        font-size: 1.8rem;
+        -webkit-text-fill-color: initial;
+      }
+    }
+  }
+  
+  // Card untuk daftar barang
+  &:last-of-type {
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 25px !important;
+      color: var(--ion-color-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      &::before {
+        content: '📦';
+        font-size: 1.8rem;
+      }
+    }
+  }
+  
+  ion-card-content {
+    padding: 24px;
+  }
+}
+
+// Style untuk ion-item
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 16px;
+  --border-radius: 16px;
+  --background: #f8faff;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    --background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  // Style khusus untuk input items
+  &.ion-margin-bottom {
+    margin-bottom: 20px;
+  }
+  
+  ion-label {
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin-bottom: 8px !important;
+  }
+  
+  ion-input {
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --color: var(--ion-color-dark);
+    font-size: 1rem;
+    
+    // Style untuk label floating
+    &.label-floating {
+      --highlight-color-focused: var(--ion-color-primary);
+    }
+    
+    // Placeholder style
+    &::part(placeholder) {
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+  }
+  
+  // Style untuk input type number
+  input[type="number"] {
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      opacity: 0.5;
+      height: 24px;
+    }
+  }
+}
+
+// Style untuk ion-button
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: 0 8px 20px rgba(65, 88, 208, 0.3);
+  --background: var(--primary-gradient);
+  --background-hover: var(--primary-gradient);
+  --background-activated: var(--primary-gradient);
+  margin-top: 16px;
+  height: 56px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    --box-shadow: 0 12px 28px rgba(65, 88, 208, 0.4);
+    transform: scale(1.02);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  ion-spinner {
+    width: 24px;
+    height: 24px;
+    --color: white;
+  }
+}
+
+// Style untuk ion-list
+ion-list {
+  background: transparent;
+  padding: 8px 0;
+  
+  ion-item {
+    --background: #ffffff;
+    --border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    
+    ion-label {
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--ion-color-dark);
+        margin-bottom: 6px;
+      }
+      
+      p {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--ion-color-primary);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        
+        &::before {
+          content: '💰';
+          font-size: 1rem;
+          margin-right: 4px;
+        }
+      }
+    }
+    
+    ion-badge {
+      --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --color: white;
+      --padding-start: 12px;
+      --padding-end: 12px;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      padding: 8px 12px;
+      box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+      animation: pulse 2s infinite;
+      
+      &::before {
+        content: '🔖';
+        margin-right: 4px;
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+// Style khusus untuk item kosong
+ion-item[ngIf="daftarBarang.length === 0"] {
+  --background: transparent;
+  --border-radius: 30px;
+  border: 2px dashed #e2e8f0;
+  box-shadow: none;
+  
+  ion-label {
+    p {
+      color: #94a3b8;
+      font-size: 1rem;
+      font-weight: 500;
+      
+      &::before {
+        content: '📭';
+        margin-right: 8px;
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+// Style untuk error message
+ion-card[color="danger"] {
+  --background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  border: none;
+  
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    
+    ion-icon {
+      font-size: 2rem;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+    
+    &::before {
+      content: '⚠️';
+      font-size: 1.8rem;
+      margin-right: 8px;
+    }
+  }
+}
+
+// Animations
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  ion-card {
+    margin-bottom: 16px;
+    
+    ion-card-content {
+      padding: 20px;
+    }
+    
+    h2 {
+      font-size: 1.2rem !important;
+      
+      &::before {
+        font-size: 1.5rem !important;
+      }
+    }
+  }
+  
+  ion-button {
+    height: 48px;
+    font-size: 1rem;
+  }
+  
+  ion-list {
+    ion-item {
+      ion-label {
+        h2 {
+          font-size: 1rem;
+        }
+        
+        p {
+          font-size: 1.1rem;
+        }
+      }
+      
+      ion-badge {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  :host {
+    --glass-effect: rgba(30, 30, 30, 0.8);
+  }
+  
+  ion-card {
+    background: #1e1e1e;
+    
+    &:first-of-type {
+      background: #1e1e1e;
+    }
+  }
+  
+  ion-item {
+    --background: #2c2c2c;
+    --color: #ffffff;
+    
+    &:hover {
+      --background: #333333;
+    }
+    
+    ion-label {
+      color: #ffffff;
+    }
+    
+    ion-input {
+      --color: #ffffff;
+      
+      &::part(placeholder) {
+        color: #666666;
+      }
+    }
+  }
+  
+  ion-list {
+    ion-item {
+      --background: #2c2c2c;
+      border-color: #333333;
+      
+      ion-label {
+        h2 {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+  
+  ion-item[ngIf="daftarBarang.length === 0"] {
+    border-color: #333333;
+    
+    ion-label {
+      p {
+        color: #666666;
+      }
+    }
+  }
+}
+
+// Additional modern touches
+ion-content {
+  --background: #f8faff;
+  
+  &::part(scroll) {
+    padding-bottom: 30px;
+  }
+}
+
+// Smooth scrolling
+* {
+  scroll-behavior: smooth;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+  border-radius: 10px;
+  
+  &:hover {
+    background: linear-gradient(135deg, #C850C0 0%, #4158D0 100%);
+  }
+}
+
+// Style untuk ion-icon di header
+ion-icon[name="cart"] {
+  font-size: 1.5rem;
+  vertical-align: middle;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
